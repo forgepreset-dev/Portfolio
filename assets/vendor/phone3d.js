@@ -102,6 +102,7 @@ if (renderer) {
   const d2r = THREE.MathUtils.degToRad;
 
   function loop(now) {
+    if (window.__fxPaused) { lastT = now; requestAnimationFrame(loop); return; }
     const dt = Math.min(.05, (now - lastT) / 1000); lastT = now;
     const P = window.__pose;
     if (P) {
