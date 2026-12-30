@@ -49,3 +49,5 @@ footer{color:var(--t3)!important;font-size:15px!important}.menu-foot a{color:#b3
 /* quicker section curtain */
 .wipe.in .w1{transition-duration:.38s!important}.wipe.in .w2{transition:transform .38s cubic-bezier(.76,0,.24,1) .05s!important}.wipe.in .w2 b{transition:transform .34s cubic-bezier(.22,1,.36,1) .18s!important}
 .wipe.in.out .w1,.wipe.in.out .w2{transition-duration:.42s!important}
+.contact-title,.exp-title{line-height:1.12;padding-bottom:.08em}.exp{padding-inline:var(--gut)}
+.menu-links{gap:14px}.menu-links .txt{line-height:1.05}.lg-name{color:#c9c6c2!important;opacity:1!important}.phil-line{line-height:1.12}

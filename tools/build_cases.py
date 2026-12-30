@@ -26,7 +26,7 @@ dict(slug='zofeur-black',kind='Sub-brand launch',title='Zofeur Black',card='Dres
 dict(slug='world-cup',kind='Integrated campaign',title='Every stage leads to Zofeur',card='A World Cup campaign that followed the tournament from first match to final, across email, app and social.',
  sum='Football fans plan how to watch. Few plan how to get home. This campaign put Zofeur at the end of every match.',
  facts=[('Client','Zofeur, Dubai'),('Role','Visual design and motion'),('Channels','Email, in-app, social, reels'),('When','World Cup season, summer 2026')],
- hero=257,heroalt='Email hero: fans with flags arrive at a Dubai fan zone as a chauffeur opens a car door. Headline: Wherever there’s football, there’s Zofeur',cover=257,hpos='50% 12%',pos='50% 20%',
+ hero=257,heroalt='Email hero: fans with flags arrive at a Dubai fan zone as a chauffeur opens a car door. Headline: Wherever there’s football, there’s Zofeur',cover=257,pos='50% 0%',duo=(257,765),duoalt='In-app banner: a chauffeur beside a car on a floodlit pitch. Going for the match?',ar='4/5',
  text=[('The brief','Keep Zofeur relevant through the tournament and give riders a reason to book on match nights.'),
   ('The audience','People in the UAE watching away from home: fan zones, sports bars, restaurants and private parties.'),
   ('The challenge','Everyone is advertising football. The idea had to be about the ride home and still feel like part of the match.')],
@@ -38,7 +38,7 @@ dict(slug='world-cup',kind='Integrated campaign',title='Every stage leads to Zof
 dict(slug='mcgettigans',kind='Partner campaign',title='Drinks on you. Driving on us.',card='A co-branded campaign with McGettigan’s that puts the ride home on the table, literally.',
  sum='The best moment to offer a safe ride home is while people are still sitting at the bar. So the campaign lives there.',
  facts=[('Clients','McGettigan’s and Zofeur'),('Role','Visual design'),('Channels','Table tents, roll-up, voucher cards, social, screens'),('Tools','Photoshop, Illustrator, InDesign')],
- hero=1232,heroalt='Photograph of the printed McGettigan’s and Zofeur table tent standing on a wooden bar table',cover=1232,hpos='50% 42%',pos='50% 45%',
+ hero=1232,heroalt='Photograph of the printed McGettigan’s and Zofeur table tent standing on a wooden bar table',cover=1232,hpos='50% 42%',pos='50% 32%',
  text=[('The brief','Give McGettigan’s guests a simple way to get themselves and their car home, with an offer code for first-time and returning riders.'),
   ('The audience','Groups on a night out who drove to the venue.'),
   ('The challenge','Two brands, two offers, two codes and a QR code, all readable across a dim, busy table.')],
@@ -80,7 +80,7 @@ for n,c in enumerate(CASES):
     hs='aspect-ratio:16/10;object-fit:cover;object-position:'+c.get('hpos','50% 35%') if tall else ''
     hero=f'<img src="../assets/designs/full/{k}.webp" width="{h[5]}" height="{h[6]}" fetchpriority="high" alt="{html.escape(c["heroalt"])}" style="{hs}">'
     if c.get('duo'):
-        a,b=c['duo']; hero='<div class="gal g2 crop" style="--ar:1/1">'+''.join(f'<img src="../assets/designs/full/{IT[i][0]}.webp" width="{IT[i][5]}" height="{IT[i][6]}" {"fetchpriority=high" if i==a else ""} alt="{html.escape(t)}">' for i,t in ((a,c['heroalt']),(b,c['duoalt'])))+'</div>'
+        a,b=c['duo']; hero='<div class="gal g2 crop" style="--ar:'+c.get("ar","1/1")+'">'+''.join(f'<img src="../assets/designs/full/{IT[i][0]}.webp" width="{IT[i][5]}" height="{IT[i][6]}" {"fetchpriority=high" if i==a else ""} alt="{html.escape(t)}">' for i,t in ((a,c['heroalt']),(b,c['duoalt'])))+'</div>'
     desc=html.escape(c['card'])
     open(f'work/{c["slug"]}.html','w').write(f'''<!DOCTYPE html>
 <html lang="en">
@@ -98,7 +98,7 @@ for n,c in enumerate(CASES):
 </head>
 <body class="case">
 <a class="skip" href="#main">Skip to content</a>
-<header><a class="mark" href="../index.html" aria-label="Stephen J, home"><em>S</em>T<em>.</em></a><nav class="topnav" aria-label="Main">{NAV.format(w=' aria-current="true"')}</nav><nav class="mnav" aria-label="Main, short"><a href="../index.html#work">Work</a><a href="../resume.html">Resume</a><a href="../index.html#contact">Contact</a></nav></header>
+<header><a class="mark" href="../index.html" aria-label="ST. Stephen J, home"><em>S</em>T<em>.</em></a><nav class="topnav" aria-label="Main">{NAV.format(w=' aria-current="true"')}</nav><nav class="mnav" aria-label="Main, short"><a href="../index.html#work">Work</a><a href="../resume.html">Resume</a><a href="../index.html#contact">Contact</a></nav></header>
 <main id="main">
 <section class="c-hero"><p class="kind">{c['kind']}</p><h1>{c['title']}</h1><p class="sum">{c['sum']}</p>
 <dl class="facts">{''.join(f'<div><dt>{a}</dt><dd>{b}</dd></div>' for a,b in c['facts'])}</dl></section>

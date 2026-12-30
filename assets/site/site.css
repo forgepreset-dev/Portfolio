@@ -80,3 +80,4 @@ dialog.lbx{width:100vw;height:100dvh;max-width:none;max-height:none;border:0;pad
 dialog.lbx img{width:100%;height:100%;object-fit:contain;padding:64px 16px 24px}
 dialog.lbx button{position:absolute;right:18px;top:12px;min-width:48px;min-height:44px;padding:0 18px;border-radius:100px;border:1px solid rgba(214,187,125,.45);background:#0b0b0c;color:#fff;font:600 15px 'Inter Tight',Arial,sans-serif;cursor:pointer}
 @media(prefers-reduced-motion:reduce){*{transition-duration:.01ms!important}.card:hover .pic img{transform:none}}
+.case .b-main{color:#16130c}

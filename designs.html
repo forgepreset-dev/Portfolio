@@ -196,7 +196,7 @@ section{position:relative}
 .dcard::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.05) 30%,rgba(0,0,0,.88) 100%);z-index:1}
 .dcard .in{position:absolute;left:0;right:0;bottom:0;padding:20px 18px 18px;z-index:2}
 .dcard .pill2{display:inline-flex;align-items:center;gap:7px;font-family:'Poppins',sans-serif;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:#16130c;background:var(--accent);padding:5px 10px;border-radius:100px}
-.dcard h4{margin-top:12px;font-family:'Jost',sans-serif;font-weight:600;font-size:clamp(20px,1.7vw,26px);line-height:1.1;color:#fff}
+.dcard h3{margin-top:12px;font-family:'Jost',sans-serif;font-weight:600;font-size:clamp(20px,1.7vw,26px);line-height:1.1;color:#fff}
 .dcard p{margin-top:8px;font-size:13.5px;line-height:1.46;color:#c9c6c3;max-height:0;opacity:0;overflow:hidden;transition:max-height .6s var(--ease),opacity .5s}
 .dcard .go{position:absolute;top:16px;right:16px;z-index:2;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(8px);color:#fff;transition:background .35s,color .35s,transform .5s var(--ease)}
 .dcard .go svg{width:16px;height:16px}
@@ -323,7 +323,7 @@ footer{border-top:1px solid var(--line-soft);padding-block:34px;display:flex;fle
   .disc{grid-template-columns:repeat(2,1fr);gap:10px}
   .dcard{border-radius:14px}
   .dcard p{display:none}
-  .dcard .in{padding:14px 12px 12px}.dcard h4{font-size:17px}
+  .dcard .in{padding:14px 12px 12px}.dcard h3{font-size:17px}
   .mq img{height:calc(var(--h,360px) * .62)}
   .grid,.gcol{gap:10px}.tile{border-radius:10px}
   .tile .cap{opacity:1;transform:none;padding:26px 10px 9px}.cap span{display:none}.cap b{font-size:12px}
@@ -337,14 +337,14 @@ footer{border-top:1px solid var(--line-soft);padding-block:34px;display:flex;fle
 /* ================= TYPE SYSTEM — Senthora spec (Nohemi; Outfit as free stand-in) ================= */
 :root{--font:'Nohemi','Outfit','Segoe UI',system-ui,sans-serif;--fs-hero:clamp(38px,6.4vw,88px);--fs-h2:clamp(30px,4.4vw,58px);--fs-kick:clamp(12px,1.1vw,14px)}
 body,button,input{font-family:var(--font);-webkit-font-smoothing:antialiased}
-.hero h1,.sec-h,.arch-head h2,.cat-intro h3,.dcard h4,.mini-stats b,.stat b,.zlogo,.lb-meta b,.mark,.so-word span.so-base,.so-word span.so-fill{font-family:var(--font)!important}
+.hero h1,.sec-h,.arch-head h2,.cat-intro h3,.dcard h3,.mini-stats b,.stat b,.zlogo,.lb-meta b,.mark,.so-word span.so-base,.so-word span.so-fill{font-family:var(--font)!important}
 /* headings: 600, -0.02em */
 .hero h1{font-size:var(--fs-hero);font-weight:400;letter-spacing:-.03em;line-height:.96}
 .hero h1 em,.sec-h em,.arch-head h2 em{font-style:normal;font-weight:600}
 .sec-h,.show-head .sec-h,.tp .sec-h,.arch-head h2{font-size:var(--fs-h2);font-weight:400;letter-spacing:-.03em;line-height:.96}
 .cat-intro h3{font-size:clamp(24px,2.6vw,36px);font-weight:400;letter-spacing:-.03em;line-height:.96}
 .so-word span.so-base,.so-word span.so-fill{font-weight:600;letter-spacing:-.02em;line-height:1.08}
-.dcard h4{font-size:clamp(18px,1.5vw,22px);font-weight:600;letter-spacing:-.02em;line-height:1.15}
+.dcard h3{font-size:clamp(18px,1.5vw,22px);font-weight:600;letter-spacing:-.02em;line-height:1.15}
 .mini-stats b{font-weight:600;letter-spacing:-.02em}
 /* kickers / eyebrows: 700, wide tracking */
 .eyebrow,.sec-label,.mini-stats span,.dcard .pill2,.cat-intro .count{font-family:var(--font);font-weight:500;letter-spacing:.18em;text-transform:uppercase}
@@ -392,9 +392,9 @@ body{letter-spacing:-.01em}
 </head>
 <body>
 
-<a class="skip" href="#highlights">Skip to all designs</a>
+<a class="skip" href="#archive">Skip to all designs</a>
 <header id="hdr">
-  <a href="index.html" class="mark" aria-label="Stephen J — home"><em>S</em>T<em>.</em></a>
+  <a href="index.html" class="mark" aria-label="ST. Stephen J, home"><em>S</em>T<em>.</em></a>
   <nav class="topnav" aria-label="Main"><a href="index.html#work">Work</a><a href="index.html#about">About</a><a href="index.html#path">Experience</a><a href="index.html#showreel">Showreel</a><a href="resume.html">Resume</a><a href="index.html#contact">Contact</a></nav>
   <nav class="mnav" aria-label="Main, short"><a href="index.html#work">Work</a><a href="resume.html">Resume</a><a href="index.html#contact">Contact</a></nav>
 </header>
@@ -627,7 +627,7 @@ const D = {"cats":[{"id":"app","name":"App & UI","desc":"App Store and Google Pl
   cp.addEventListener('click', async () => { const u = location.origin + location.pathname + '#' + cur.id;
     try { await navigator.clipboard.writeText(u); cp.textContent = 'Link copied'; } catch (e) { cp.textContent = u.replace(/^https?:\/\//, ''); }
     setTimeout(() => { cp.textContent = 'Copy link to this category'; }, 2200); });
-  document.querySelectorAll('a[href="#highlights"]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); openArch('highlights', null); document.getElementById('archBack').focus({ preventScroll: true }); }));
+  document.querySelectorAll('a[href="#highlights"],a.skip').forEach(a => a.addEventListener('click', e => { e.preventDefault(); openArch('highlights', null); document.getElementById('archBack').focus({ preventScroll: true }); }));
   /* ---------- archive as its own page: zooms out of the clicked card ---------- */
   const zoomer = document.createElement('div'); zoomer.className = 'zoomer'; zoomer.innerHTML = '<img alt="">'; document.body.appendChild(zoomer);
   const zImg = zoomer.querySelector('img');
@@ -695,7 +695,7 @@ const D = {"cats":[{"id":"app","name":"App & UI","desc":"App Store and Google Pl
   const slotHero = document.getElementById('slotHero'), slotAbout = document.getElementById('slotAbout'), slotShow = document.getElementById('slotShow');
   const hStage = document.getElementById('heroStage'), aboutSec = document.getElementById('about'), showSec = document.getElementById('show');
   const showHead = document.querySelector('.show-head');
-  const imgs = SC.map((k, i) => { const im = new Image(); im.src = F + k + '.webp'; im.alt = ''; im.decoding = 'async'; if (i === 0) im.className = 'on'; pScreen.appendChild(im); return im; });
+  const imgs = SC.map((k, i) => { const im = new Image(); im.src = 'assets/phone/' + k + '.webp'; im.alt = ''; im.decoding = 'async'; if (i === 0) im.className = 'on'; pScreen.appendChild(im); return im; });
 
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
   const ease = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
@@ -768,10 +768,10 @@ const D = {"cats":[{"id":"app","name":"App & UI","desc":"App Store and Google Pl
   cats.forEach((c, ci) => { if (!LINES[c.id]) return;
     const b = document.createElement('button'); b.type = 'button'; b.className = 'dcard';
     const pk = order[ci].picks, cov = items[pk[COVER[c.id]] ?? pk[0] ?? order[ci].all[0]];
-    b.innerHTML = '<img alt="" crossorigin="anonymous"><span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg></span><div class="in"><span class="pill2"></span><h4></h4><p></p></div>';
+    b.innerHTML = '<img alt="" crossorigin="anonymous"><span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg></span><div class="in"><span class="pill2"></span><h3></h3><p></p></div>';
     b.querySelector('img').src = T + cov[0] + '.webp';
     b.querySelector('.pill2').textContent = order[ci].all.length.toLocaleString('en-US') + ' designs';
-    b.querySelector('h4').textContent = c.name; b.querySelector('p').textContent = LINES[c.id];
+    b.querySelector('h3').textContent = c.name; b.querySelector('p').textContent = LINES[c.id];
     b.addEventListener('click', () => openArch(c.id, b));
     disc.appendChild(b); });
   /* ---------- paint the touchpoint section onto a canvas = the phone's screen texture ---------- */
@@ -817,7 +817,7 @@ const D = {"cats":[{"id":"app","name":"App & UI","desc":"App Store and Google Pl
       ctx.save(); rr(ctx, x + .5, y + .5, w - 1, h - 1, rad); ctx.strokeStyle = 'rgba(255,255,255,.09)'; ctx.stroke(); ctx.restore();
       const pl = card.querySelector('.pill2').getBoundingClientRect();
       rr(ctx, pl.left - O.left, pl.top - O.top, pl.width, pl.height, pl.height / 2); ctx.fillStyle = '#d6bb7d'; ctx.fill();
-      drawText(ctx, card.querySelector('.pill2'), O); drawText(ctx, card.querySelector('h4'), O);
+      drawText(ctx, card.querySelector('.pill2'), O); drawText(ctx, card.querySelector('h3'), O);
       const go = card.querySelector('.go').getBoundingClientRect(), gx = go.left - O.left + go.width / 2, gy = go.top - O.top + go.height / 2;
       ctx.beginPath(); ctx.arc(gx, gy, go.width / 2, 0, Math.PI * 2); ctx.fillStyle = 'rgba(0,0,0,.45)'; ctx.fill(); ctx.strokeStyle = 'rgba(255,255,255,.18)'; ctx.stroke();
       ctx.beginPath(); ctx.moveTo(gx - 6, gy); ctx.lineTo(gx + 6, gy); ctx.moveTo(gx + 1, gy - 5); ctx.lineTo(gx + 6, gy); ctx.lineTo(gx + 1, gy + 5);

@@ -13,7 +13,7 @@ try {
 
 if (renderer) {
   document.documentElement.classList.add('gl');
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  renderer.setPixelRatio(Math.min(devicePixelRatio, innerWidth < 860 ? 1.5 : 2));   // phones: fewer pixels, same look
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.05;
@@ -102,7 +102,7 @@ if (renderer) {
   const d2r = THREE.MathUtils.degToRad;
 
   function loop(now) {
-    if (window.__fxPaused) { lastT = now; requestAnimationFrame(loop); return; }
+    if (window.__fxPaused || document.hidden) { lastT = now; requestAnimationFrame(loop); return; }
     const dt = Math.min(.05, (now - lastT) / 1000); lastT = now;
     const P = window.__pose;
     if (P) {
