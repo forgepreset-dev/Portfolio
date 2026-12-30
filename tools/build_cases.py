@@ -78,9 +78,9 @@ for n,c in enumerate(CASES):
 <section class="c-sec"><div class="in"><h2>{t}</h2><p>{p}</p></div><div class="gal {cl}"{f' style="--ar:{ar}"' if ar else ''}>{''.join(pic(i,a,cp,'(max-width:760px) 50vw, '+('25vw' if 'g4' in cl else '33vw')) for i,a,cp in im)}</div></section>''' for t,p,cl,ar,im in c['secs'])
     k=h[0]; tall=h[6]/h[5]>.75
     hs='aspect-ratio:16/10;object-fit:cover;object-position:'+c.get('hpos','50% 35%') if tall else ''
-    hero=f'<img src="../assets/designs/full/{k}.webp" width="{h[5]}" height="{h[6]}" fetchpriority="high" alt="{html.escape(c["heroalt"])}" style="{hs}">'
+    hero=f'<img src="../assets/designs/full/{k}.webp" srcset="../assets/designs/tile/{k}.webp 560w, ../assets/designs/full/{k}.webp {h[5]}w" sizes="92vw" width="{h[5]}" height="{h[6]}" fetchpriority="high" alt="{html.escape(c["heroalt"])}" style="{hs}">'
     if c.get('duo'):
-        a,b=c['duo']; hero='<div class="gal g2 crop" style="--ar:'+c.get("ar","1/1")+'">'+''.join(f'<img src="../assets/designs/full/{IT[i][0]}.webp" width="{IT[i][5]}" height="{IT[i][6]}" {"fetchpriority=high" if i==a else ""} alt="{html.escape(t)}">' for i,t in ((a,c['heroalt']),(b,c['duoalt'])))+'</div>'
+        a,b=c['duo']; hero='<div class="gal g2 crop" style="--ar:'+c.get("ar","1/1")+'">'+''.join(f'<img src="../assets/designs/full/{IT[i][0]}.webp" srcset="../assets/designs/tile/{IT[i][0]}.webp 560w, ../assets/designs/full/{IT[i][0]}.webp {IT[i][5]}w" sizes="46vw" width="{IT[i][5]}" height="{IT[i][6]}" {"fetchpriority=high" if i==a else ""} alt="{html.escape(t)}">' for i,t in ((a,c['heroalt']),(b,c['duoalt'])))+'</div>'
     desc=html.escape(c['card'])
     open(f'work/{c["slug"]}.html','w').write(f'''<!DOCTYPE html>
 <html lang="en">
