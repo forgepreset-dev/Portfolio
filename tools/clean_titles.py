@@ -68,7 +68,7 @@ if not D.get('clean'):
     for n,it in zip(names,D['items']):
         k=(n,it[2]); seq[k]+=1; it[1]=n if cnt[k]==1 else f'{n} ({seq[k]} of {cnt[k]})'
     D['clean']=1
-D['highlights']=[1919,611,1795,1695,30,229,1232,274,572,1798,1914,929,1237,1697,282,1078,1778,1929]
+D['highlights']=[1935,611,1795,1695,30,229,1232,274,572,1798,1914,929,1237,1697,282,1078,1778,1929]
 out=s[:a]+json.dumps(D,ensure_ascii=False,separators=(",",":"))+s[a+LEN:]
 open(SRC,"w").write(out)
 json.dump(D,open('/tmp/D2.json','w'))

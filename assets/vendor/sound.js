@@ -3,11 +3,11 @@
 (function () {
   if (window.__sjSound) return; window.__sjSound = true;
   const store = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
-  let wantOn = store.get('sj-sound') !== 'off';   // default on (starts after first interaction)
+  let wantOn = store.get('sj-sound') === 'yes';   // off unless the visitor turned it on
   let ctx = null, master, amb, fx, analyser, data, started = false, booted = false;
 
   /* ---------- toggle UI ---------- */
-  const css = `.sj-snd{position:fixed;left:clamp(14px,2vw,28px);bottom:clamp(14px,2vw,28px);z-index:120;width:58px;height:58px;border-radius:50%;
+  const css = `.sj-snd{position:fixed;right:clamp(14px,1.6vw,26px);bottom:clamp(14px,2vw,26px);z-index:44;width:48px;height:48px;border-radius:50%;
     display:grid;place-items:center;cursor:pointer;border:1px solid rgba(255,255,255,.28);
     background:radial-gradient(120% 120% at 30% 20%,rgba(255,255,255,.28),rgba(255,255,255,.06) 60%,rgba(255,255,255,.02));
     -webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);
@@ -16,7 +16,7 @@
   .sj-snd:hover{transform:scale(1.07)}.sj-snd:active{transform:scale(.95)}
   .sj-snd svg{width:30px;height:20px;overflow:visible}.sj-snd path{fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
   .sj-snd:focus-visible{outline:2px solid #d6bb7d;outline-offset:3px}
-  @media (max-width:700px){.sj-snd{width:48px;height:48px;left:auto;right:16px;bottom:16px}.sj-snd svg{width:24px;height:16px}}`;
+  @media (max-width:999px){.sj-snd{display:none}}`;
   const st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
   const btn = document.createElement('button');
   btn.className = 'sj-snd'; btn.type = 'button';
@@ -30,7 +30,7 @@
   /* ---------- music ---------- */
   const here = (document.currentScript && document.currentScript.src) || location.href;
   const music = new Audio(new URL('../audio/home.mp3', here).href);
-  window.__sjMusic = music; music.loop = true; music.preload = 'auto'; music.crossOrigin = 'anonymous';
+  window.__sjMusic = music; music.loop = true; music.preload = 'none'; music.crossOrigin = 'anonymous';
   // carry the music across pages: resume at the exact point the visitor left the last page
   let resumeAt = 0; try { resumeAt = parseFloat(sessionStorage.getItem('sj-music-t')) || 0; } catch (e) {}
   const continuing = resumeAt > 0;
@@ -130,7 +130,7 @@
   };
 
   function setOn(on, withBoot) {
-    wantOn = on; store.set('sj-sound', on ? 'on' : 'off'); label();
+    wantOn = on; store.set('sj-sound', on ? 'yes' : 'off'); label();
     if (on) { init(); if (!ctx) return; ctx.resume();
       master.gain.cancelScheduledValues(now()); master.gain.setTargetAtTime(.9, now(), .3);
       const go = () => { if (ctx.state !== 'running') return; if (withBoot && !booted) { booted = true; if (!continuing) boot(); } playMusic(); };
@@ -154,25 +154,10 @@
   GESTURES.forEach(t => addEventListener(t, first, { capture: true, passive: true }));
   function release() { if (window.__sjRelease) window.__sjRelease(); }
   function hideGate() { release(); if (!gate) return; gate.classList.add('out'); const g = gate; gate = null; setTimeout(() => g.remove(), 1400); }
-  function showGate() {
-    if (gate || started || !wantOn || ss.get('sj-gate')) { release(); return; } ss.set('sj-gate', '1');
-    const gs = document.createElement('style');
-    gs.textContent = `.sj-gate{position:fixed;inset:0;z-index:200;background:#000;display:grid;place-items:center;cursor:pointer;transition:opacity 1.2s cubic-bezier(.16,1,.3,1),visibility 1.2s}
-    .sj-gate.out{opacity:0;visibility:hidden}.sj-gate .in{display:grid;justify-items:center;gap:26px;transition:transform 1.2s cubic-bezier(.16,1,.3,1)}.sj-gate.out .in{transform:scale(1.06)}
-    .sj-gate .ring{width:64px;height:64px;border-radius:50%;border:1px solid rgba(255,255,255,.35);display:grid;place-items:center;animation:sjp 2.4s ease-in-out infinite}
-    .sj-gate .ring i{width:10px;height:10px;border-radius:50%;background:#fff;box-shadow:0 0 18px #fff}
-    .sj-gate p{margin:0;font:500 12px/1 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.7);animation:sjf 2.4s ease-in-out infinite}
-    @keyframes sjp{0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(255,255,255,.18)}50%{transform:scale(1.06);box-shadow:0 0 0 16px rgba(255,255,255,0)}}
-    @keyframes sjf{0%,100%{opacity:.45}50%{opacity:1}}`;
-    document.head.appendChild(gs);
-    gate = document.createElement('div'); gate.className = 'sj-gate'; gate.setAttribute('role', 'button'); gate.tabIndex = 0;
-    gate.innerHTML = '<div class="in"><div class="ring"><i></i></div><p>Press anywhere to start</p></div>';
-    document.body.appendChild(gate); gate.focus({ preventScroll: true });
-  }
   function tryAutoplay() {
     if (!wantOn) { release(); return; }
     setOn(true, true);
-    const check = () => { if (gate) return; if (ctx && ctx.state === 'running') { release(); started = true; GESTURES.forEach(t => removeEventListener(t, first, true)); } else showGate(); };
+    const check = () => { if (gate) return; if (ctx && ctx.state === 'running') { release(); started = true; GESTURES.forEach(t => removeEventListener(t, first, true)); } else release(); };
     if (ctx) { ctx.resume().then(check, check); setTimeout(check, 350); } else check();
   }
   document.body ? tryAutoplay() : addEventListener('DOMContentLoaded', tryAutoplay);
@@ -186,6 +171,7 @@
   /* ---------- waveform: live while playing, flat when muted ---------- */
   let amp = 0, ph = 0;
   (function draw() {
+    if (!wantOn && amp < .01) { setTimeout(draw, 300); path.setAttribute('d', 'M1 10 L29 10'); return; }
     let level = 0;
     if (ctx && wantOn && analyser) { analyser.getByteTimeDomainData(data); let s = 0; for (let i = 0; i < data.length; i++) { const v = (data[i] - 128) / 128; s += v * v; } level = Math.sqrt(s / data.length); }
     const target = wantOn && ctx ? Math.min(1, .35 + level * 9) : 0;
